@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cfxsaomp0fo4r"]
+
+[ext_resource type="Script" uid="uid://cieifudawb8mb" path="res://addons/tilemap_layer_3d_cpp/demo_scene/Player.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fipow"]
+
+[node name="Player" type="Node3D" unique_id=1855109534]
+
+[node name="TestPlayer" type="CharacterBody3D" parent="." unique_id=534761041]
+script = ExtResource("1_3vyb7")
+metadata/_custom_type_script = "uid://cieifudawb8mb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestPlayer" unique_id=365374952]
+shape = SubResource("CapsuleShape3D_fipow")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="CameraPivot" type="Node3D" parent="TestPlayer" unique_id=1611759899]
+transform = Transform3D(1, 0, 0, 0, 0.9270865, 0.37484756, 0, -0.37484756, 0.9270865, 0, 0.50693095, 0)
+
+[node name="Camera3D" type="Camera3D" parent="TestPlayer/CameraPivot" unique_id=560180434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+current = true
