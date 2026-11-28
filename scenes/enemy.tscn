@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cim38hmkav4fr"]
+
+[ext_resource type="Script" uid="uid://d3mslkgkahptd" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://cadx3nyi0yhpe" path="res://scripts/enemy_controller.gd" id="2_md0e3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fipow"]
+
+[node name="Enemy" type="Node3D" unique_id=23765180]
+script = ExtResource("1_7p1mj")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=301029814]
+script = ExtResource("2_md0e3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=368940472]
+shape = SubResource("CapsuleShape3D_fipow")
+debug_color = Color(0.95686275, 0.1882353, 0.24313726, 1)
