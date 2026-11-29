@@ -1,24 +1,32 @@
 [gd_scene format=3 uid="uid://cfxsaomp0fo4r"]
 
-[ext_resource type="Script" uid="uid://d3y1i3fglnek0" path="res://scenes/player.gd" id="1_g2els"]
-[ext_resource type="Script" uid="uid://drmdppj1b24ly" path="res://scripts/player_controller.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://drmdppj1b24ly" path="res://scripts/player.gd" id="2_g2els"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fipow"]
 
-[node name="Player" type="Node3D" unique_id=1855109534]
-script = ExtResource("1_g2els")
+[sub_resource type="SphereShape3D" id="SphereShape3D_fipow"]
 
-[node name="PlayerBody" type="CharacterBody3D" parent="." unique_id=488704340]
-unique_name_in_owner = true
+[node name="Player" type="CharacterBody3D" unique_id=496527841]
 script = ExtResource("2_g2els")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBody" unique_id=365374952]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=365374952]
 shape = SubResource("CapsuleShape3D_fipow")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
-[node name="CameraPivot" type="Node3D" parent="PlayerBody" unique_id=1611759899]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1611759899]
 transform = Transform3D(1, 0, 0, 0, 0.9270865, 0.37484756, 0, -0.37484756, 0.9270865, 0, 0.50693095, 0)
 
-[node name="Camera3D" type="Camera3D" parent="PlayerBody/CameraPivot" unique_id=560180434]
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=560180434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 current = true
+
+[node name="HitboxPivot" type="Node3D" parent="." unique_id=1516473653]
+unique_name_in_owner = true
+
+[node name="AttackHitbox" type="Area3D" parent="HitboxPivot" unique_id=188785933]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxPivot/AttackHitbox" unique_id=623714946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+shape = SubResource("SphereShape3D_fipow")
+debug_color = Color(0.41469622, 0.60508406, 0.06286005, 0.41960785)

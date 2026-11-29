@@ -1,20 +1,14 @@
 [gd_scene format=3 uid="uid://pcj7gdccykwr"]
 
+[ext_resource type="Script" uid="uid://5864uuc5k03q" path="res://scripts/game.gd" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://ci0bu4iagdi7v" path="res://scenes/level.tscn" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://cfxsaomp0fo4r" path="res://scenes/player.tscn" id="2_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://cim38hmkav4fr" path="res://scenes/enemy.tscn" id="3_lnu2h"]
 
 [node name="Game" type="Node3D" unique_id=1653030325]
+script = ExtResource("1_lbhrr")
 
 [node name="Level" parent="." unique_id=1746114108 instance=ExtResource("1_yqjtg")]
 
 [node name="Player" parent="." unique_id=1855109534 instance=ExtResource("2_lnu2h")]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4221481, 0)
-
-[node name="Enemy" parent="." unique_id=23765180 instance=ExtResource("3_lnu2h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1315937, 1.0574124, 6.882103)
-playerNodePath = NodePath("../Player")
-
-[node name="Enemy2" parent="." unique_id=403694544 instance=ExtResource("3_lnu2h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.095711, 1.3963404, 5.651731)
-playerNodePath = NodePath("../Player")
