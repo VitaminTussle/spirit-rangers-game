@@ -1,10 +1,13 @@
 class_name Player extends CharacterBody3D
 
+signal damage_player(amount: int)
+
 const SPEED := 5.0
 const JUMP_VELOCITY := 4.5
 const ATTACK_RANGE := 2
 const HITBOX_ACTIVE_FRAMES := 10
 const COMBO_TIMING_FRAMES := 20
+const MAX_HEALTH := 5
 
 var remaining_hitbox_frames := 0
 var attack_active := false
@@ -12,6 +15,10 @@ var nearest_enemy: Enemy = null
 var combo := 0
 var remaining_combo_frames := 0
 var combo_active = false
+var health := MAX_HEALTH
+
+func _init() -> void:
+	damage_player.connect(_take_damage)
 
 func _process(delta: float) -> void:
 	# DEBUG HITBOX COLORATION
@@ -65,7 +72,7 @@ func _process(delta: float) -> void:
 			combo += 1
 			combo_active = true
 			print("COMBO " + str(combo) + "x!!!")
-			nearest_enemy.damage.emit(combo)
+			nearest_enemy.damage_enemy.emit(combo)
 			%AttackHitbox.monitoring = false
 
 func _physics_process(delta: float) -> void:
@@ -88,3 +95,11 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+func _take_damage(amount: int) -> void:
+	health -= amount
+	print('ow PLAYER!')
+	if health <= 0:
+		print('GAME OVER')
+		
+		get_tree().quit()

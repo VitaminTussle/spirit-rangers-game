@@ -4,6 +4,8 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fipow"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_7p1mj"]
+
 [node name="Enemy" type="RigidBody3D" unique_id=1341799958]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -13,3 +15,14 @@ script = ExtResource("1_7p1mj")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=368940472]
 shape = SubResource("CapsuleShape3D_fipow")
 debug_color = Color(0.95686275, 0.1882353, 0.24313726, 1)
+
+[node name="HitboxPivot" type="Node3D" parent="." unique_id=1936593923]
+unique_name_in_owner = true
+
+[node name="AttackHitbox" type="Area3D" parent="HitboxPivot" unique_id=1449790647]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxPivot/AttackHitbox" unique_id=168544290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+shape = SubResource("SphereShape3D_7p1mj")
+debug_color = Color(0.41568628, 0.6039216, 0.0627451, 0.41960785)
