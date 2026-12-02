@@ -29,4 +29,4 @@ unique_name_in_owner = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxPivot/AttackHitbox" unique_id=623714946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 shape = SubResource("SphereShape3D_fipow")
-debug_color = Color(0.41469622, 0.60508406, 0.06286005, 0.41960785)
+debug_color = Color(0.41568628, 0.6039216, 0.0627451, 0.41960785)

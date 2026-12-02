@@ -14,6 +14,13 @@ var remaining_combo_frames := 0
 var combo_active = false
 
 func _process(delta: float) -> void:
+	# DEBUG HITBOX COLORATION
+	var hitbox_collision_shape: CollisionShape3D = %AttackHitbox.get_child(0)
+	if remaining_hitbox_frames > 0:
+		hitbox_collision_shape.debug_color = Color('f405866b') 
+	else:
+		hitbox_collision_shape.debug_color = Color('6a9a106b')
+	
 	# count down combo continuation frames
 	if !attack_active && remaining_combo_frames > 0:
 		remaining_combo_frames -= 1
