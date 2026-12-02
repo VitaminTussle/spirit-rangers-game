@@ -99,7 +99,9 @@ func _physics_process(delta: float) -> void:
 func _take_damage(amount: int) -> void:
 	health -= amount
 	print('ow PLAYER!')
+	combo = 0
+	combo_active = false
+	print("COMBO BROKEN BY TAKING DAMAGE!")
 	if health <= 0:
 		print('GAME OVER')
-		
 		get_tree().quit()
